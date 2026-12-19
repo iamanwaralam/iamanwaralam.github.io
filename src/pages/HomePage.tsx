@@ -20,6 +20,20 @@ const routeAnchors: Record<string, string> = {
   projects: '/projects', experience: '/experience', skills: '/skills', certifications: '/certificates',
 };
 
+// Phrases from the bio shown in bold. Text is matched as-is, so the bio wording never changes.
+const BIO_HIGHLIGHTS = ['full-stack web developer', '35% faster', 'zero-downtime migration', 'technical SEO'];
+
+function HighlightedText({ text, phrases }: { text: string; phrases: string[] }) {
+  const pattern = new RegExp(`(${phrases.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+  return (
+    <>
+      {text.split(pattern).map((part, index) =>
+        index % 2 === 1 ? <strong key={index} className="font-semibold text-foreground">{part}</strong> : part,
+      )}
+    </>
+  );
+}
+
 function LegacyAnchorRedirect() {
   const { hash } = useLocation();
   const navigate = useNavigate();
@@ -40,10 +54,12 @@ export function HomePage() {
       <div className="space-y-4">
         <ProfilePanel title="README.md" id="about" className="scroll-mt-20">
           <div className="space-y-5 p-5 sm:p-6">
-            <p className="text-lg font-medium leading-relaxed">{PROFILE.bio}</p>
+            <p className="border-l-2 border-primary pl-4 text-[0.95rem] leading-7 text-foreground/80 sm:text-base sm:leading-8">
+              <HighlightedText text={PROFILE.bio} phrases={BIO_HIGHLIGHTS} />
+            </p>
             <div className="space-y-4 text-sm leading-7 text-muted-foreground">{ABOUT_STORY.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {HIGHLIGHTS.map((highlight) => <div key={highlight.title} className="flex gap-3 rounded-md border border-border p-3"><Icon name={highlight.icon} className="mt-0.5 size-4 shrink-0 text-primary" /><div><h3 className="text-sm font-semibold">{highlight.title}</h3><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{highlight.description}</p></div></div>)}
+            <div className="grid gap-3 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+              {HIGHLIGHTS.map((highlight) => <div key={highlight.title} className="flex gap-3 rounded-md border border-border bg-muted/30 p-3 transition-colors hover:border-primary/40"><span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary/10 text-primary"><Icon name={highlight.icon} className="size-4" /></span><div><h3 className="text-sm font-semibold">{highlight.title}</h3><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{highlight.description}</p></div></div>)}
             </div>
           </div>
         </ProfilePanel>

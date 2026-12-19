@@ -64,6 +64,11 @@ _One entry per step, newest at the bottom:_
 - Checks: lint 0 errors (2 known warnings), type-check and build pass; build wrote 22 files for 21 routes. With a local server that behaves like GitHub Pages: all sitemap pages return 200, unknown URLs return 404 and still show the not-found page. In Chrome at 1300/800/390px: no sideways scrolling, no console errors, exactly one h1 per page, correct canonical per page, `/#projects` still redirects to `/projects`.
 - Still to verify after deploy: the live HTTP status of `/projects` (GitHub Pages may redirect it to `/projects/` because a `projects` image folder exists; both return 200).
 
+### 2026-12-19 — README card restyle (by Claude, owner request)
+- What and why: the bio at the top of Overview read as a heavy block of large, medium-weight text. Now normal weight at a calmer size, with a left accent line, and four phrases from the bio shown in bold ("full-stack web developer", "35% faster", "zero-downtime migration", "technical SEO"). No wording changed. Highlight cards got a tinted icon square and a hover border; an odd last card spans the full row.
+- Files: `src/pages/HomePage.tsx`.
+- Checks: lint 0 errors (2 known warnings), type-check and build pass; checked the card at 1300px and 390px.
+
 ## Decisions
 
 - Counts in the top tabs are derived directly from `PROJECTS`, `EXPERIENCE`, `SKILLS`, the blog post loader and `CERTIFICATIONS`; Overview has no count because a count is not meaningful there.
