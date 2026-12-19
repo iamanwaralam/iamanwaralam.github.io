@@ -42,6 +42,12 @@ _One entry per step, newest at the bottom:_
 - Commit: `eb4d702` — `Integrate profile layout across portfolio routes` (implementation); this log is committed separately afterward.
 - Checks: First combined run: type-check passed and lint had only the 2 known warnings, but build failed because `ProfileTabs` accessed the optional `end` property without narrowing. Fixed with an `in` check. Final `npm run lint`: 0 errors and only the 2 known warnings. Final `npm run type-check`: passed. Final `npm run build`: passed (2,209 modules transformed). Headless Chrome checked 69 route/width combinations: `/`, `/projects`, `/experience`, `/skills`, `/certificates`, `/blog`, all 16 `/projects/:slug` routes, and the not-found route, each at 1300px, 800px and 390px. The full 1.8-second route pass found no horizontal overflow or console errors. A faster cached rerun reported 68/69 ready within 350ms; `/projects/lapromed` was still between lazy fallback and page mount at that shorter sample, while it passed in the full wait. All discovered internal link targets returned successfully. Representative screenshots were inspected at the three widths; the overview was clean at 1300px, 800px and 390px. The product/browser UI surface was unavailable, so browser validation used local headless Chrome and DevTools instead.
 
+### 2026-12-19 21:57 +04 — Added project platform selectors
+- What and why: Added filter chips and search to the Projects tab so visitors can switch between All, Web Apps, Mobile Apps, Windows, Linux and E-commerce. Platform membership is derived from the existing project category, store links and technology list; no content data or claims were changed. Added a clear empty state and one-click reset.
+- Files: `src/pages/ProjectsPage.tsx`, `docs/redesign/CODEX_LOG.md`.
+- Commit: `dc3ade5` — `Add platform filters to projects` (implementation); this log update is committed separately afterward.
+- Checks: `npm run lint` passed with 0 errors and the 2 known warnings. `npm run type-check` passed. `npm run build` passed (2,210 modules transformed). `git diff --check` passed.
+
 ## Decisions
 
 - Counts in the top tabs are derived directly from `PROJECTS`, `EXPERIENCE`, `SKILLS`, the blog post loader and `CERTIFICATIONS`; Overview has no count because a count is not meaningful there.
@@ -49,6 +55,7 @@ _One entry per step, newest at the bottom:_
 - Legacy `/#projects`, `/#experience`, `/#skills` and `/#certifications` hashes redirect to their new dedicated routes. `/#about`, `/#services`, `/#testimonials` and `/#contact` remain scroll targets on Overview.
 - The existing brand colors and fonts remain unchanged; the GitHub-like direction is expressed through compact spacing, one-pixel borders, small radii, tab underlines and the two-column profile/content structure without GitHub branding.
 - Project case-study content remains untouched; only its surrounding layout changed.
+- The Projects selector uses platform-oriented labels requested by the owner. Windows includes Microsoft Store and Windows installer projects; Linux includes Linux store/download or technology entries; other groups use the existing project categories.
 
 ## Open questions / not done
 
@@ -58,8 +65,8 @@ _One entry per step, newest at the bottom:_
 
 ## Final summary
 
-- Branch: `redesign-github-style` (local only; not pushed). Last implementation commit: `eb4d702`; the final log-only commit follows it.
+- Branch: `redesign-github-style` (local only; not pushed). Latest implementation commit: `dc3ade5`; the log-only commit follows it.
 - Local review URLs: `http://127.0.0.1:5173/`, `/projects`, `/experience`, `/skills`, `/blog`, `/certificates`, plus every `/projects/:slug` case study.
-- Changed: site-wide profile tab bar with computed badges, responsive sticky profile column, GitHub-profile-style Overview, dedicated tab pages, shared shell for case studies/blog/404, command-palette routes, legacy-anchor handling, per-route SEO, Projects structured data, sitemap and `llms.txt`.
+- Changed: site-wide profile tab bar with computed badges, responsive sticky profile column, GitHub-profile-style Overview, dedicated tab pages, platform/search selectors on Projects, shared shell for case studies/blog/404, command-palette routes, legacy-anchor handling, per-route SEO, Projects structured data, sitemap and `llms.txt`.
 - Checks: lint (0 errors, 2 known warnings), type-check (pass), production build (pass), `git diff --check` (pass), 69 Chrome route/viewport combinations with no overflow or console errors on the full-wait pass, internal link-target check (no failures), and representative screenshot inspection at 1300px, 800px and 390px.
 - Undo: switch away from this branch, then delete it with `git branch -D redesign-github-style` after review. No remote branch or deployment exists.
