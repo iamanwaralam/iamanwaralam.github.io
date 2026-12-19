@@ -27,17 +27,39 @@ _One entry per step, newest at the bottom:_
 ### 2026-12-19 21:31 +04 — Initialized the required branch and implementation plan
 - What and why: Read the complete redesign brief, design system and brand guidelines; checked the repository state; created `redesign-github-style` from local `main`; inventoried the current routes, data sources, sections, layout components, SEO and structured-data utilities; wrote this plan before major implementation.
 - Files: `docs/redesign/CODEX_LOG.md`.
-- Commit: Pending — plan will be committed before implementation.
+- Commit: `d35238c` — `Document GitHub-style redesign plan`.
 - Checks: `git status --short --branch` showed clean local `main` at `657f7ac`, one commit ahead of `origin/main`; confirmed the new branch was created locally. No application checks run yet.
+
+### 2026-12-19 21:34 +04 — Built the shared profile shell and primary tab pages
+- What and why: Added the route-aware, horizontally scrollable profile tabs with computed counts; responsive sticky profile sidebar; compact bordered panel primitive; redesigned overview; and standalone Projects, Experience, Skills and Certificates pages. Updated command-palette navigation and preserved legacy homepage anchors by redirecting section-specific hashes to their new routes.
+- Files: `src/components/common/ProfilePanel.tsx`, `src/components/common/index.ts`, `src/components/layout/ProfileTabs.tsx`, `src/components/layout/ProfileSidebar.tsx`, `src/components/layout/PortfolioLayout.tsx`, `src/components/layout/index.ts`, `src/pages/HomePage.tsx`, `src/pages/ProjectsPage.tsx`, `src/pages/ExperiencePage.tsx`, `src/pages/SkillsPage.tsx`, `src/pages/CertificatesPage.tsx`, `src/routes/AppRoutes.tsx`, `src/components/command-palette/useCommands.ts`.
+- Commit: `09a86b6` — `Build GitHub-style portfolio shell and tabs`.
+- Checks: `npm run type-check` passed. `npm run lint` passed with 0 errors and the 2 known Fast Refresh warnings in `badge.tsx` and `button.tsx`. `git diff --check` passed before commit.
+
+### 2026-12-19 21:43 +04 — Integrated every route and completed responsive browser QA
+- What and why: Wrapped case-study, blog, blog-post and not-found pages in the shared profile layout; added Projects `ItemList` structured data; corrected the tab type used by the production TypeScript build; added all new routes to the sitemap; and updated `llms.txt`. Ran every required automated and browser check, including all 16 case studies at all three widths.
+- Files: `src/components/layout/ProfileTabs.tsx`, `src/pages/ProjectsPage.tsx`, `src/pages/CaseStudyPage.tsx`, `src/pages/BlogPage.tsx`, `src/pages/BlogPostPage.tsx`, `src/pages/NotFoundPage.tsx`, `public/sitemap.xml`, `public/llms.txt`, `docs/redesign/CODEX_LOG.md`.
+- Commit: `eb4d702` — `Integrate profile layout across portfolio routes` (implementation); this log is committed separately afterward.
+- Checks: First combined run: type-check passed and lint had only the 2 known warnings, but build failed because `ProfileTabs` accessed the optional `end` property without narrowing. Fixed with an `in` check. Final `npm run lint`: 0 errors and only the 2 known warnings. Final `npm run type-check`: passed. Final `npm run build`: passed (2,209 modules transformed). Headless Chrome checked 69 route/width combinations: `/`, `/projects`, `/experience`, `/skills`, `/certificates`, `/blog`, all 16 `/projects/:slug` routes, and the not-found route, each at 1300px, 800px and 390px. The full 1.8-second route pass found no horizontal overflow or console errors. A faster cached rerun reported 68/69 ready within 350ms; `/projects/lapromed` was still between lazy fallback and page mount at that shorter sample, while it passed in the full wait. All discovered internal link targets returned successfully. Representative screenshots were inspected at the three widths; the overview was clean at 1300px, 800px and 390px. The product/browser UI surface was unavailable, so browser validation used local headless Chrome and DevTools instead.
 
 ## Decisions
 
-_Choices the brief didn't make, and why._
+- Counts in the top tabs are derived directly from `PROJECTS`, `EXPERIENCE`, `SKILLS`, the blog post loader and `CERTIFICATIONS`; Overview has no count because a count is not meaningful there.
+- The profile stat labels the computed `stores`/`liveUrl` total as “live apps & sites” because the data includes both downloadable apps and deployed websites.
+- Legacy `/#projects`, `/#experience`, `/#skills` and `/#certifications` hashes redirect to their new dedicated routes. `/#about`, `/#services`, `/#testimonials` and `/#contact` remain scroll targets on Overview.
+- The existing brand colors and fonts remain unchanged; the GitHub-like direction is expressed through compact spacing, one-pixel borders, small radii, tab underlines and the two-column profile/content structure without GitHub branding.
+- Project case-study content remains untouched; only its surrounding layout changed.
 
 ## Open questions / not done
 
-_Anything skipped, unsure, or that looked wrong in the content._
+- There are currently no published blog posts, so `/blog` was tested in its existing empty state and there was no real `/blog/:slug` URL to exercise. The route and page component remain in place.
+- Certification years are still absent in the source data and were not invented or changed.
+- No content wording, claims, package versions, resume files or workflows were changed.
 
 ## Final summary
 
-_Branch and last commit, local URLs to review, what changed, checks run, how to undo._
+- Branch: `redesign-github-style` (local only; not pushed). Last implementation commit: `eb4d702`; the final log-only commit follows it.
+- Local review URLs: `http://127.0.0.1:5173/`, `/projects`, `/experience`, `/skills`, `/blog`, `/certificates`, plus every `/projects/:slug` case study.
+- Changed: site-wide profile tab bar with computed badges, responsive sticky profile column, GitHub-profile-style Overview, dedicated tab pages, shared shell for case studies/blog/404, command-palette routes, legacy-anchor handling, per-route SEO, Projects structured data, sitemap and `llms.txt`.
+- Checks: lint (0 errors, 2 known warnings), type-check (pass), production build (pass), `git diff --check` (pass), 69 Chrome route/viewport combinations with no overflow or console errors on the full-wait pass, internal link-target check (no failures), and representative screenshot inspection at 1300px, 800px and 390px.
+- Undo: switch away from this branch, then delete it with `git branch -D redesign-github-style` after review. No remote branch or deployment exists.
