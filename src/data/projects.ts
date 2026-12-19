@@ -11,7 +11,7 @@ export const PROJECTS: Project[] = [
     slug: 'netcurb',
     title: 'Netcurb — Per-App Internet Firewall',
     description:
-      'Designed and built Netcurb, a per-app internet firewall for Android, Linux and Windows from one Kotlin Multiplatform codebase: one switch per app, a native firewall engine on each platform, no root and no data collected. Live on the Microsoft Store, released for Linux (.deb, .rpm, Arch) and in closed testing on Google Play.',
+      'Designed and built Netcurb, a per-app internet firewall for Android, Linux and Windows from one Kotlin Multiplatform codebase. Block Wi-Fi or mobile data for any app, with one tap — no root and no data collected. Live on Google Play and the Microsoft Store, and released for Linux (.deb, .rpm, Arch).',
     tech: [
       'Kotlin Multiplatform',
       'Compose Multiplatform',
@@ -23,6 +23,7 @@ export const PROJECTS: Project[] = [
     ],
     category: 'Mobile',
     stores: [
+      { store: 'google-play', href: 'https://play.google.com/store/apps/details?id=com.techsavvyhelp.netcurb' },
       { store: 'microsoft', href: 'https://apps.microsoft.com/detail/9NRSVQMXJ23W' },
       // GitHub release pages: update the tags when a new version is released.
       { store: 'windows', href: 'https://github.com/iamanwaralam/netcurb-releases/releases/tag/windows-v1.1.2' },

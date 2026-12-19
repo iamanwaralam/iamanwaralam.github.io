@@ -33,7 +33,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     responsibilities: [
       'Independently built, write for, and run techsavvyhelp.com — a WordPress site publishing Windows troubleshooting guides — owning site development, content, keyword research, and technical & on-page SEO end-to-end.',
       'Built fast, search-friendly Next.js websites for Flavor & Figures, a Dubai food media channel, and AmeerAli, a luxury gifting online store.',
-      'Designed and built Netcurb, a per-app internet firewall for Android, Linux and Windows from one Kotlin Multiplatform codebase — live on the Microsoft Store, released for Linux and in closed testing on Google Play.',
+      'Designed and built Netcurb, a per-app internet firewall for Android, Linux and Windows from one Kotlin Multiplatform codebase — live on Google Play and the Microsoft Store, and released for Linux.',
       'Designed and built Dualfon, a native Kotlin and Jetpack Compose Android app that switches a phone between data-only and calls-only modes, now in closed testing on Google Play.',
       'Designed and built LetsEditPDF (letseditpdf.com), a free Next.js toolkit of 80 PDF and image tools that run entirely in the browser.',
       'Integrated GitHub, Figma and deployment tools into an AI-assisted development workflow.',
