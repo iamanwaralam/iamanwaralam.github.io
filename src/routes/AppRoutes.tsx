@@ -6,6 +6,10 @@ import { EASE_PREMIUM } from '@/animations/variants';
 
 // Lazy-load pages for code splitting.
 const HomePage = lazy(() => import('@/pages/HomePage'));
+const ProjectsPage = lazy(() => import('@/pages/ProjectsPage'));
+const ExperiencePage = lazy(() => import('@/pages/ExperiencePage'));
+const SkillsPage = lazy(() => import('@/pages/SkillsPage'));
+const CertificatesPage = lazy(() => import('@/pages/CertificatesPage'));
 const CaseStudyPage = lazy(() => import('@/pages/CaseStudyPage'));
 const BlogPage = lazy(() => import('@/pages/BlogPage'));
 const BlogPostPage = lazy(() => import('@/pages/BlogPostPage'));
@@ -46,6 +50,10 @@ export function AppRoutes() {
           </Page>
         }
       />
+      <Route path="/projects" element={<Page><ProjectsPage /></Page>} />
+      <Route path="/experience" element={<Page><ExperiencePage /></Page>} />
+      <Route path="/skills" element={<Page><SkillsPage /></Page>} />
+      <Route path="/certificates" element={<Page><CertificatesPage /></Page>} />
       <Route
         path="/projects/:slug"
         element={

@@ -25,7 +25,7 @@ import {
   FaXTwitter,
 } from 'react-icons/fa6';
 import { useSound, useTheme } from '@/hooks';
-import { NAV_LINKS, RESUME_URL } from '@/data/navigation';
+import { RESUME_URL } from '@/data/navigation';
 import { PROJECTS } from '@/data/projects';
 import { SOCIALS } from '@/data/profile';
 import { SITE } from '@/data/site';
@@ -58,6 +58,15 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   Blog: FileText,
   Contact: Mail,
 };
+
+const PROFILE_ROUTES = [
+  { label: 'Overview', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Experience', href: '/experience' },
+  { label: 'Skills', href: '/skills' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Certificates', href: '/certificates' },
+] as const;
 
 /**
  * Builds the full command list for the palette: section/page navigation,
@@ -93,7 +102,7 @@ export function useCommands(close: () => void): Command[] {
         icon: Home,
         perform: go('/'),
       },
-      ...NAV_LINKS.map((link) => ({
+      ...PROFILE_ROUTES.map((link) => ({
         id: `nav-${link.href}`,
         label: link.label,
         group: 'Navigate' as const,
