@@ -3,7 +3,7 @@ import Markdown from 'react-markdown';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import { SEO, Container } from '@/components/common';
-import { PageHeader } from '@/components/layout';
+import { PortfolioLayout } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getPost } from '@/utils';
@@ -40,7 +40,7 @@ export function BlogPostPage() {
   };
 
   return (
-    <>
+    <PortfolioLayout>
       <SEO
         title={post.title}
         description={post.description}
@@ -48,9 +48,7 @@ export function BlogPostPage() {
         type="article"
         jsonLd={jsonLd}
       />
-      <PageHeader backTo="/blog" backLabel="All articles" />
-
-      <main className="pb-24">
+      <div className="pb-24">
         <Container className="max-w-3xl">
           <motion.article
             variants={staggerContainer(0.08)}
@@ -106,8 +104,8 @@ export function BlogPostPage() {
             </motion.footer>
           </motion.article>
         </Container>
-      </main>
-    </>
+      </div>
+    </PortfolioLayout>
   );
 }
 

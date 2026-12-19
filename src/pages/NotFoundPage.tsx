@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom';
 import { SEO } from '@/components/common';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/common';
+import { PortfolioLayout } from '@/components/layout';
 
 export function NotFoundPage() {
   return (
-    <>
+    <PortfolioLayout>
       <SEO title="Page not found" path="/404" noindex />
-      <main className="flex min-h-dvh items-center justify-center">
+      <div className="flex min-h-[50vh] items-center justify-center">
         <Container className="text-center">
           <p className="font-mono text-sm text-primary-text">404</p>
           <h1 className="mt-4 text-4xl font-bold md:text-5xl">
@@ -20,8 +21,8 @@ export function NotFoundPage() {
             <Link to="/">Back to home</Link>
           </Button>
         </Container>
-      </main>
-    </>
+      </div>
+    </PortfolioLayout>
   );
 }
 

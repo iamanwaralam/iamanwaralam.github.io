@@ -6,8 +6,12 @@ Anwar Alam rebuilds corporate and product sites as fast, modern Next.js applicat
 
 ## Key Pages
 
-- [Home](https://iamanwaralam.github.io/): Full portfolio — about, skills, services, experience, testimonials, contact
-- [Projects](https://iamanwaralam.github.io/#projects): Filterable, searchable grid of all case studies
+- [Home](https://iamanwaralam.github.io/): Portfolio overview — about, featured projects, services, testimonials, contact
+- [Projects](https://iamanwaralam.github.io/projects): All projects and case studies
+- [Experience](https://iamanwaralam.github.io/experience): Work history and responsibilities
+- [Skills](https://iamanwaralam.github.io/skills): Web, e-commerce, mobile, SEO, infrastructure, and delivery skills
+- [Certificates](https://iamanwaralam.github.io/certificates): Certifications and education
+- [Blog](https://iamanwaralam.github.io/blog): Articles and build notes
 - [Resume (PDF)](https://iamanwaralam.github.io/resume/Anwar_Alam_Full_Stack_Web_Developer_Dubai_CV.pdf): One-page CV
 - [Contact](https://iamanwaralam.github.io/#contact): Contact form, email, WhatsApp, LinkedIn, GitHub
 

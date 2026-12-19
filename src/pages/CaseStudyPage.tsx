@@ -11,7 +11,7 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import { SEO, Container } from '@/components/common';
-import { PageHeader } from '@/components/layout';
+import { PortfolioLayout } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getCaseStudy, getProject } from '@/data/caseStudies';
@@ -98,7 +98,7 @@ export function CaseStudyPage() {
   };
 
   return (
-    <>
+    <PortfolioLayout>
       <SEO
         title={`${project.title} — Case Study`}
         description={study.tagline}
@@ -107,9 +107,7 @@ export function CaseStudyPage() {
         jsonLd={jsonLd}
       />
 
-      <PageHeader backTo="/#projects" backLabel="All projects" />
-
-      <main>
+      <div>
         {/* Hero */}
         <section className="relative overflow-hidden py-16 md:py-24">
           <div
@@ -290,8 +288,8 @@ export function CaseStudyPage() {
             </div>
           </Container>
         </section>
-      </main>
-    </>
+      </div>
+    </PortfolioLayout>
   );
 }
 

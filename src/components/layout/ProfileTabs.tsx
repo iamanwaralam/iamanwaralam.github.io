@@ -37,7 +37,7 @@ export function ProfileTabs() {
               <li key={tab.to}>
                 <NavLink
                   to={tab.to}
-                  end={tab.end}
+                  end={'end' in tab ? tab.end : false}
                   className={({ isActive }) =>
                     cn(
                       'relative flex min-h-14 items-center gap-1.5 px-3 text-sm text-muted-foreground transition-colors hover:text-foreground',

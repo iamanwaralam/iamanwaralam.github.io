@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Calendar, Clock, PenLine, Search, X } from 'lucide-react';
 import { SEO, Container, SocialLinks } from '@/components/common';
-import { PageHeader } from '@/components/layout';
+import { PortfolioLayout } from '@/components/layout';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -48,15 +48,13 @@ export function BlogPage() {
   }, [posts, category, query]);
 
   return (
-    <>
+    <PortfolioLayout>
       <SEO
         title="Blog"
         description="Articles on Next.js, Shopify, SEO, and AI-assisted development by Anwar Alam — Full-Stack Web Developer in Dubai."
         path="/blog"
       />
-      <PageHeader backTo="/" backLabel="Home" />
-
-      <main className="pb-24">
+      <div className="pb-24">
         {/* Hero */}
         <section className="relative overflow-hidden py-16 md:py-20">
           <div
@@ -218,8 +216,8 @@ export function BlogPage() {
             </motion.div>
           )}
         </Container>
-      </main>
-    </>
+      </div>
+    </PortfolioLayout>
   );
 }
 
