@@ -8,7 +8,8 @@ import { RESUME_URL } from '@/data/navigation';
 
 const liveApps = PROJECTS.filter((project) => project.stores?.length || project.liveUrl).length;
 
-export function ProfileSidebar() {
+export function ProfileSidebar({ nameAsHeading = false }: { nameAsHeading?: boolean }) {
+  const Name = nameAsHeading ? 'h1' : 'p';
   return (
     <aside className="lg:sticky lg:top-20 lg:self-start" aria-label="Profile">
       <div className="flex gap-4 lg:block">
@@ -18,7 +19,7 @@ export function ProfileSidebar() {
           className="size-24 shrink-0 rounded-full border border-border object-cover sm:size-32 lg:size-full lg:max-w-[260px]"
         />
         <div className="min-w-0 lg:mt-4">
-          <h1 className="font-display text-2xl font-semibold leading-tight">{PROFILE.name}</h1>
+          <Name className="font-display text-2xl font-semibold leading-tight">{PROFILE.name}</Name>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{PROFILE.roles[0]}</p>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5"><MapPin className="size-4" />{PROFILE.location}</span>

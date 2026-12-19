@@ -12,7 +12,7 @@ export function CertificatesPage() {
     <PortfolioLayout>
       <SEO title="Certificates" description={CERTIFICATIONS.map((cert) => cert.title).join(', ')} path="/certificates" />
       <div className="space-y-4">
-        <ProfilePanel title="Certificates">
+        <ProfilePanel title="Certificates" pageHeading>
           <motion.div variants={staggerContainer(0.05)} initial="hidden" animate="visible" className="grid gap-4 p-4 md:grid-cols-2">
             {CERTIFICATIONS.map((cert) => <CertCard key={cert.title} cert={cert} />)}
           </motion.div>

@@ -51,6 +51,8 @@ export interface Project {
   githubUrl?: string;
   /** App-store / download links, shown as one button per platform. */
   stores?: StoreLink[];
+  /** One-line release status. Projects with a status are listed under "Shipping now" on Overview. */
+  status?: string;
   /** Path under /public; falls back to a generated cover if absent. */
   image?: string;
   featured?: boolean;

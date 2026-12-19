@@ -22,6 +22,7 @@ export const PROJECTS: Project[] = [
       'GitHub Actions',
     ],
     category: 'Mobile',
+    status: 'Live on Google Play and the Microsoft Store, and released for Linux.',
     stores: [
       { store: 'google-play', href: 'https://play.google.com/store/apps/details?id=com.techsavvyhelp.netcurb' },
       { store: 'microsoft', href: 'https://apps.microsoft.com/detail/9NRSVQMXJ23W' },
@@ -39,6 +40,7 @@ export const PROJECTS: Project[] = [
       'Designed and built LetsEditPDF, a free toolkit of 80 PDF and image tools — edit, sign, merge, compress, OCR, redact, convert — that run entirely in the browser, so files never leave the device. Next.js and TypeScript, with PDF processing, OCR and encryption done client-side.',
     tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'pdf-lib', 'PDF.js', 'Tesseract.js', 'SEO'],
     category: 'Web',
+    status: 'Live at letseditpdf.com.',
     liveUrl: 'https://letseditpdf.com',
     featured: true,
     image: '/projects/letseditpdf.jpg',
@@ -50,6 +52,7 @@ export const PROJECTS: Project[] = [
       'Designed and built Dualfon, an Android app that switches a phone between three modes with one tap: Data (internet on, every call blocked), Calls (calls on, internet off) and Both. Native Kotlin and Jetpack Compose across 16 modules, built on Android’s call screening and call redirection roles, with no internet permission and no data collected. In closed testing on Google Play.',
     tech: ['Kotlin', 'Jetpack Compose', 'Android', 'Hilt', 'Room', 'Call Screening API', 'GitHub Actions'],
     category: 'Mobile',
+    status: 'In closed testing on Google Play.',
     featured: true,
     image: '/projects/dualfon.jpg',
   },

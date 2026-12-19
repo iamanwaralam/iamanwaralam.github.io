@@ -9,6 +9,7 @@ export function SkillsPage() {
   return (
     <PortfolioLayout>
       <SEO title="Skills" description={SKILLS.map((skill) => skill.name).join(', ')} path="/skills" />
+      <h1 className="sr-only">Skills</h1>
       <div className="space-y-4">
         {SKILL_CATEGORIES.map((category) => {
           const items = SKILLS.filter((skill) => skill.category === category);

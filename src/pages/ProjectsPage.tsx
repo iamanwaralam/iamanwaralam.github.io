@@ -57,7 +57,7 @@ export function ProjectsPage() {
   return (
     <PortfolioLayout>
       <SEO title="Projects" description={PROJECTS[0].description} path="/projects" jsonLd={jsonLd} />
-      <ProfilePanel title="Projects">
+      <ProfilePanel title="Projects" pageHeading>
         <div className="border-b border-border p-4">
           <ProjectFilters
             categories={[...FILTERS]}

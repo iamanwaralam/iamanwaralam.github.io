@@ -9,14 +9,19 @@ import { SKILLS } from '@/data/skills';
 import { getPosts } from '@/utils';
 import { cn } from '@/lib/utils';
 
-const tabs = [
+const postCount = getPosts().length;
+
+const allTabs = [
   { label: 'Overview', to: '/', end: true },
   { label: 'Projects', to: '/projects', count: PROJECTS.length },
   { label: 'Experience', to: '/experience', count: EXPERIENCE.length },
   { label: 'Skills', to: '/skills', count: SKILLS.length },
-  { label: 'Blog', to: '/blog', count: getPosts().length },
+  { label: 'Blog', to: '/blog', count: postCount },
   { label: 'Certificates', to: '/certificates', count: CERTIFICATIONS.length },
 ] as const;
+
+// Hide the Blog tab until there is at least one post.
+const tabs = allTabs.filter((tab) => tab.to !== '/blog' || postCount > 0);
 
 export function ProfileTabs() {
   return (

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Briefcase, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, Briefcase, CheckCircle2, Clock } from 'lucide-react';
 import { SEO, ProfilePanel, Icon } from '@/components/common';
 import { STORE_META } from '@/components/common/StoreIcon';
 import { PortfolioLayout } from '@/components/layout';
@@ -19,7 +19,6 @@ import { getPersonJsonLd } from '@/utils';
 const routeAnchors: Record<string, string> = {
   projects: '/projects', experience: '/experience', skills: '/skills', certifications: '/certificates',
 };
-const shippingSlugs = new Set(['netcurb', 'letseditpdf', 'dualfon']);
 
 function LegacyAnchorRedirect() {
   const { hash } = useLocation();
@@ -33,9 +32,9 @@ function LegacyAnchorRedirect() {
 
 export function HomePage() {
   const featured = PROJECTS.filter((project) => project.featured);
-  const shipping = PROJECTS.filter((project) => shippingSlugs.has(project.slug));
+  const shipping = PROJECTS.filter((project) => project.status);
   return (
-    <PortfolioLayout>
+    <PortfolioLayout nameAsHeading>
       <SEO path="/" jsonLd={getPersonJsonLd()} />
       <LegacyAnchorRedirect />
       <div className="space-y-4">
@@ -51,7 +50,24 @@ export function HomePage() {
 
         <ProfilePanel title="Shipping now">
           <div className="divide-y divide-border">
-            {shipping.map((project) => <article key={project.slug} className="p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0 flex-1"><Link to={`/projects/${project.slug}`} className="font-display font-semibold text-primary-text hover:underline">{project.title}</Link><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p></div><Badge variant="accent"><CheckCircle2 className="size-3" />{project.category}</Badge></div>{(project.stores?.length || project.liveUrl) && <div className="mt-3 flex flex-wrap gap-3">{project.stores?.map(({ store, href }) => { const meta = STORE_META[store]; const Store = meta.icon; return <a key={store} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-medium hover:text-primary-text"><Store className="size-3.5" />{meta.label}</a>; })}{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium hover:text-primary-text">Visit live site <ArrowUpRight className="size-3.5" /></a>}</div>}</article>)}
+            {shipping.map((project) => (
+              <article key={project.slug} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="min-w-0">
+                  <Link to={`/projects/${project.slug}`} className="font-display font-semibold text-primary-text hover:underline">{project.title}</Link>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">{project.stores?.length || project.liveUrl ? <CheckCircle2 className="size-3.5 shrink-0 text-accent" /> : <Clock className="size-3.5 shrink-0" />}{project.status}</p>
+                </div>
+                {(project.stores?.length || project.liveUrl) && (
+                  <div className="flex shrink-0 flex-wrap gap-x-3 gap-y-1.5">
+                    {project.stores?.map(({ store, href }) => {
+                      const meta = STORE_META[store];
+                      const Store = meta.icon;
+                      return <a key={store} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on ${meta.label}`} className="inline-flex items-center gap-1.5 text-xs font-medium hover:text-primary-text"><Store className="size-3.5" />{meta.label}</a>;
+                    })}
+                    {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium hover:text-primary-text">Visit live site <ArrowUpRight className="size-3.5" /></a>}
+                  </div>
+                )}
+              </article>
+            ))}
           </div>
         </ProfilePanel>
 

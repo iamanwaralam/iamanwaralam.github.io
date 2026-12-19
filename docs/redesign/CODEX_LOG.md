@@ -54,6 +54,16 @@ _One entry per step, newest at the bottom:_
 - Commit: `e4dbe34` — `Update Netcurb Google Play availability` (implementation); this log update is committed separately afterward.
 - Checks: Searched the source and `llms.txt` for stale Netcurb closed-testing wording; none remains. `npm run lint` passed with 0 errors and the 2 known warnings. `npm run type-check` passed. `npm run build` passed (2,210 modules transformed). `git diff --check` passed. The supplied Google Play page could not be opened directly by the web lookup service, so the launch status and exact package URL are recorded from the owner’s authoritative update.
 
+### 2026-12-19 — Review fixes (by Claude, after reviewing this branch)
+- What and why:
+  - **Pages answer 200 OK on GitHub Pages.** GitHub Pages served `404.html` with a 404 status for every URL except `/`, so Google could treat the tab pages and case studies as missing. New `scripts/prerender-routes.mjs` runs after `vite build` and writes a copy of `index.html` for every URL in `public/sitemap.xml` (`dist/<path>.html`, plus `<folder>/index.html` where a folder of that name exists, e.g. `/projects`). `index.html` has no static title/canonical, so the copies carry no wrong metadata. New pages only need adding to the sitemap.
+  - **Blog tab hidden while there are no posts** (it showed "Blog 0"). `/blog` still works.
+  - **"Shipping now" made compact**: name, one-line status and store buttons, instead of repeating the full descriptions shown under Featured projects. New optional `status` field on `Project`; projects with a status appear there. Status text is taken from each project's existing description. Apps not yet public show a clock icon instead of a green tick.
+  - **One h1 per page.** The profile-column name is the h1 only on Overview; Projects, Experience and Certificates use their panel title as the h1 (`ProfilePanel pageHeading`); Skills has a visually hidden h1. Case study, blog and 404 pages keep their own h1.
+- Files: `scripts/prerender-routes.mjs` (new), `package.json` (build script only), `src/data/types.ts`, `src/data/projects.ts` (status lines), `src/pages/HomePage.tsx`, `src/components/common/ProfilePanel.tsx`, `src/components/layout/PortfolioLayout.tsx`, `src/components/layout/ProfileSidebar.tsx`, `src/components/layout/ProfileTabs.tsx`, `src/pages/ProjectsPage.tsx`, `src/pages/ExperiencePage.tsx`, `src/pages/CertificatesPage.tsx`, `src/pages/SkillsPage.tsx`.
+- Checks: lint 0 errors (2 known warnings), type-check and build pass; build wrote 22 files for 21 routes. With a local server that behaves like GitHub Pages: all sitemap pages return 200, unknown URLs return 404 and still show the not-found page. In Chrome at 1300/800/390px: no sideways scrolling, no console errors, exactly one h1 per page, correct canonical per page, `/#projects` still redirects to `/projects`.
+- Still to verify after deploy: the live HTTP status of `/projects` (GitHub Pages may redirect it to `/projects/` because a `projects` image folder exists; both return 200).
+
 ## Decisions
 
 - Counts in the top tabs are derived directly from `PROJECTS`, `EXPERIENCE`, `SKILLS`, the blog post loader and `CERTIFICATIONS`; Overview has no count because a count is not meaningful there.
