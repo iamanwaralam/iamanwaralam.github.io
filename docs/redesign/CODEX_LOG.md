@@ -48,6 +48,12 @@ _One entry per step, newest at the bottom:_
 - Commit: `dc3ade5` — `Add platform filters to projects` (implementation); this log update is committed separately afterward.
 - Checks: `npm run lint` passed with 0 errors and the 2 known warnings. `npm run type-check` passed. `npm run build` passed (2,210 modules transformed). `git diff --check` passed.
 
+### 2026-12-19 22:00 +04 — Updated Netcurb after its Google Play launch
+- What and why: Replaced Netcurb’s outdated Android closed-testing status with its live Google Play availability, added the supplied Google Play store URL so the existing store-button component renders it on cards and the case study, and updated the overview/About/Experience and machine-readable `llms.txt` references. Kept Dualfon’s separate closed-testing status unchanged.
+- Files: `src/data/projects.ts`, `src/data/caseStudies.ts`, `src/data/about.ts`, `src/data/experience.ts`, `public/llms.txt`, `docs/redesign/CODEX_LOG.md`.
+- Commit: `e4dbe34` — `Update Netcurb Google Play availability` (implementation); this log update is committed separately afterward.
+- Checks: Searched the source and `llms.txt` for stale Netcurb closed-testing wording; none remains. `npm run lint` passed with 0 errors and the 2 known warnings. `npm run type-check` passed. `npm run build` passed (2,210 modules transformed). `git diff --check` passed. The supplied Google Play page could not be opened directly by the web lookup service, so the launch status and exact package URL are recorded from the owner’s authoritative update.
+
 ## Decisions
 
 - Counts in the top tabs are derived directly from `PROJECTS`, `EXPERIENCE`, `SKILLS`, the blog post loader and `CERTIFICATIONS`; Overview has no count because a count is not meaningful there.
@@ -65,8 +71,8 @@ _One entry per step, newest at the bottom:_
 
 ## Final summary
 
-- Branch: `redesign-github-style` (local only; not pushed). Latest implementation commit: `dc3ade5`; the log-only commit follows it.
+- Branch: `redesign-github-style` (local only; not pushed). Latest implementation commit: `e4dbe34`; the log-only commit follows it.
 - Local review URLs: `http://127.0.0.1:5173/`, `/projects`, `/experience`, `/skills`, `/blog`, `/certificates`, plus every `/projects/:slug` case study.
-- Changed: site-wide profile tab bar with computed badges, responsive sticky profile column, GitHub-profile-style Overview, dedicated tab pages, platform/search selectors on Projects, shared shell for case studies/blog/404, command-palette routes, legacy-anchor handling, per-route SEO, Projects structured data, sitemap and `llms.txt`.
+- Changed: site-wide profile tab bar with computed badges, responsive sticky profile column, GitHub-profile-style Overview, dedicated tab pages, platform/search selectors on Projects, current Netcurb Google Play availability and store link, shared shell for case studies/blog/404, command-palette routes, legacy-anchor handling, per-route SEO, Projects structured data, sitemap and `llms.txt`.
 - Checks: lint (0 errors, 2 known warnings), type-check (pass), production build (pass), `git diff --check` (pass), 69 Chrome route/viewport combinations with no overflow or console errors on the full-wait pass, internal link-target check (no failures), and representative screenshot inspection at 1300px, 800px and 390px.
 - Undo: switch away from this branch, then delete it with `git branch -D redesign-github-style` after review. No remote branch or deployment exists.
